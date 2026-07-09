@@ -1,0 +1,58 @@
+---
+title: Cumulative Flow Diagram (CFD) from JSON — Language Agnostic Guide
+tags: kanban, cfd, cursor, visualization, flow-metrics
+version: 1.0
+---
+
+# Cumulative Flow Diagram (CFD)
+
+A **Cumulative Flow Diagram** (CFD) is a visualization tool in Kanban and Agile systems. It is a stacked area chart showing how tasks accumulate and flow through defined workflow states (e.g., *Backlog → In Progress → Done*) over time.
+
+It helps you:
+- See **work in progress (WIP)** at each point in time.
+- Measure **throughput** (how many tasks finish per period).
+- Detect **bottlenecks** (states with widening bands).
+- Estimate **cycle times** using Little’s Law.
+
+---
+
+## Input JSON Schema
+
+The data comes from a Kanban service in the following schema:
+
+```json
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Kanban Data Service Output",
+  "type": "object",
+  "properties": {
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "issueKey": { "type": "string" },
+          "issueType": { "type": ["string", "null"] },
+          "storyPoints": { "type": ["string", "null"] },
+          "transitions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "fromStatus": { "type": ["string", "null"] },
+                "toStatus": { "type": "string" },
+                "timestamp": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "required": ["toStatus", "timestamp"]
+            }
+          }
+        },
+        "required": ["issueKey", "transitions"]
+      }
+    }
+  },
+  "required": ["issues"]
+}

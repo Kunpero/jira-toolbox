@@ -1,0 +1,97 @@
+# JavaScript, HTML & CSS Best Practices Guide
+
+This document enforces best practices for JavaScript, HTML, and CSS development. Follow these guidelines for writing clean, maintainable, efficient, and secure code.
+
+---
+
+## 1. General Principles
+- Write **clean, readable, and self-explanatory code**.
+- Prefer **clarity over cleverness**.
+- Follow consistent **code style** and **naming conventions**.
+- Always optimize for **maintainability and scalability**.
+
+---
+
+## 2. JavaScript Code Style
+- Use **ES6+ features** (const, let, arrow functions, template literals, destructuring).
+- Prefer `const` for values that don’t change, `let` for reassignable variables. Never use `var`.
+- Use **camelCase** for variables/functions, **PascalCase** for classes, and **UPPER_CASE** for constants.
+- Add **JSDoc comments** for functions, classes, and modules.
+- Keep functions **short and single-responsibility**.
+- Avoid magic numbers and strings; define **constants or enums**.
+- Use **strict equality (`===`)** instead of `==`.
+
+---
+
+## 3. Performance Best Practices
+- Minimize **DOM manipulations**; batch updates or use DocumentFragment.
+- Use **debounce/throttle** for events like scroll, resize, or input.
+- Avoid memory leaks: remove event listeners when no longer needed.
+- Lazy load images, scripts, and components.
+- Use async/await and Promise.all for concurrent tasks.
+- Optimize loops: use `.map()`, `.filter()`, `.reduce()` instead of manual loops when readability allows.
+
+---
+
+## 4. Security Guidelines
+- Always sanitize and validate **user input** before using it.
+- Escape dynamic data in HTML to prevent **XSS attacks**.
+- Avoid using `eval`, `Function`, or dynamic script injection.
+- Use **Content Security Policy (CSP)** when possible.
+- Never expose sensitive data (tokens, API keys) in client-side code.
+- Use HTTPS and secure cookies.
+
+---
+
+## 5. Testing & Quality
+- Write **unit tests** for functions and modules.
+- Use testing frameworks (Jest, Mocha, Vitest, etc.).
+- Apply **integration and end-to-end tests** for critical flows.
+- Follow **Test-Driven Development (TDD)** when possible.
+- Use **linters** (ESLint) and **formatters** (Prettier).
+- Add type safety with **TypeScript** or JSDoc annotations.
+
+---
+
+## 6. HTML Best Practices
+- Use **semantic HTML5 elements** (header, main, footer, article, section).
+- Keep HTML structure **clean and accessible**.
+- Always include `alt` attributes for images.
+- Use `aria-*` attributes for accessibility where needed.
+- Minimize inline styles and scripts; keep separation of concerns.
+- Use meta tags for SEO and responsive design (`viewport`).
+
+---
+
+## 7. CSS Best Practices
+- Follow **BEM naming convention** or similar methodology.
+- Prefer **flexbox** and **grid** over floats for layouts.
+- Keep CSS modular and component-based.
+- Minimize deep nesting in CSS selectors.
+- Use **variables (CSS custom properties)** for consistent styling.
+- Use responsive design techniques (media queries, fluid layouts).
+- Optimize for performance: avoid overly complex selectors.
+
+---
+
+## 8. Code Organization
+- Structure code by **modules/features** instead of file types.
+- Keep related HTML, CSS, and JS **close together** in projects.
+- Use **index.js / index.html** for entry points.
+- Apply **lazy loading and code splitting** in larger apps.
+- Document module responsibilities.
+
+---
+
+## 9. Collaboration & Version Control
+- Write meaningful commit messages.
+- Use feature branches and pull requests.
+- Follow code review best practices: clarity, maintainability, and testing.
+
+---
+
+## 10. Final Notes
+- Code should be **secure, maintainable, performant, and accessible**.
+- Follow the principle: **Simple is better than complex, but correct is better than simple**.
+- Write code as if the next developer is a junior developer who has to maintain it.
+
